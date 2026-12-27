@@ -1,3 +1,4 @@
+import { checkedAsset } from "./game-assets.mjs";
 import * as PARAMS from "./parameters.mjs";
 
 /**
@@ -194,12 +195,8 @@ class Training {
   */
   async loadModel(location, group=null) {
 
-    // Load file
-    const response = await fetch(location);
-    if (!response.ok) {
-      throw new Error(`Failed to fetch model: ${response.status} ${response.statusText}`);
-    }
-    const buffer = await response.arrayBuffer();
+    const buffer = await checkedAsset(location, "dist");
+    if (buffer.byteLength % PARAMS.RECORD_OFFSET) throw new Error("Invalid model size");
 
     // Extract records
     const model = [];

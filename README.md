@@ -1,3 +1,5 @@
+> **Game profile for dibsgames** — Follow [GAME_PROFILE.md](GAME_PROFILE.md) on this branch. The upstream installation and demo instructions below apply to the original project and may bypass the local protections.
+
 # HeadAudio
 
 ### Introduction
